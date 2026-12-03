@@ -1,0 +1,130 @@
+{
+  "_note": "Plan B data: key fund terms extracted by hand from the fictional DDQs and LPAs. Every entry keeps its source citation.",
+  "topics": {
+    "fund_overview": {
+      "label": "Fund size and strategy",
+      "keywords": ["fund size", "target size", "hard cap", "size", "vintage", "strategy", "sector", "overview", "cheque", "check size", "portfolio companies", "how big", "invest in"]
+    },
+    "management_fee": {
+      "label": "Management fee",
+      "keywords": ["management fee", "fee", "step-down", "step down", "steps down", "investment period"]
+    },
+    "carried_interest": {
+      "label": "Carried interest and hurdle",
+      "keywords": ["carry", "carried interest", "hurdle", "preferred return", "catch-up", "catch up", "waterfall", "distribution"]
+    },
+    "gp_commitment": {
+      "label": "GP commitment",
+      "keywords": ["gp commitment", "general partner commitment", "gp commit", "own money", "skin in the game", "commitment", "alignment"]
+    },
+    "key_persons": {
+      "label": "Key persons",
+      "keywords": ["key person", "key-person", "key man", "key-man", "key persons", "team", "departure"]
+    },
+    "valuation_reporting": {
+      "label": "Valuation and reporting",
+      "keywords": ["valuation", "valued", "report", "reporting", "audit", "audited", "auditor", "ipev", "asc 820", "quarterly"]
+    },
+    "expenses_offsets": {
+      "label": "Fund expenses and fee offsets",
+      "keywords": ["expense", "offset", "transaction fee", "monitoring fee", "broken-deal", "broken deal", "organisational", "organizational"]
+    },
+    "mfn": {
+      "label": "Side letters and MFN",
+      "keywords": ["mfn", "most-favoured", "most favoured", "most favored", "most-favored", "side letter", "side-letter"]
+    },
+    "liquidity_transfers": {
+      "label": "Liquidity, transfers and defaults",
+      "keywords": ["liquidity", "redemption", "redeem", "transfer", "secondary", "default", "defaulting", "forfeit"]
+    },
+    "fund_term": {
+      "label": "Fund term and extensions",
+      "keywords": ["fund term", "term", "extension", "extend", "fund life", "duration", "how long"]
+    }
+  },
+  "managers": {
+    "Cedar Point": {
+      "fund": "Cedar Point Growth Equity Fund III",
+      "terms": {
+        "fund_overview": [
+          {"doc": "DDQ", "section": "1. Fund Overview", "text": "2024-vintage growth equity fund. Target size $750 million, hard cap $900 million. Invests in North American mid-market software and healthcare technology companies, $25-60 million cheques, 12-15 portfolio companies."}
+        ],
+        "management_fee": [
+          {"doc": "DDQ", "section": "2. Fees And Carried Interest", "text": "1.75% per year on committed capital during the five-year investment period; steps down to 1.00% per year on invested capital after the investment period."},
+          {"doc": "LPA", "section": "Section 4.1 Management Fee", "text": "1.75% of aggregate Capital Commitments during the Investment Period; 1.00% per annum of Invested Capital afterwards. Investment Period ends on the fifth anniversary of the Initial Closing."}
+        ],
+        "carried_interest": [
+          {"doc": "DDQ", "section": "2. Fees And Carried Interest", "text": "20% carried interest over an 8% preferred return, with a 100% catch-up to the general partner."},
+          {"doc": "LPA", "section": "Section 8.1 Distributions And Carried Interest", "text": "LPs first receive contributed capital plus an 8% preferred return; then 100% to the GP until it has 20% of cumulative profits; thereafter 80/20 LPs/GP."}
+        ],
+        "gp_commitment": [
+          {"doc": "DDQ", "section": "2. Fees And Carried Interest", "text": "General partner commitment of $15 million, equal to 2% of the target fund size."},
+          {"doc": "LPA", "section": "Section 3.2 General Partner Commitment", "text": "GP Capital Commitment equal to 2% of aggregate Capital Commitments, and in any event not less than $15,000,000."}
+        ],
+        "key_persons": [
+          {"doc": "DDQ", "section": "3. Key Persons", "text": "Key persons: Sarah Chen (Managing Partner), David Okafor (Partner), Maria Santos (Partner). Key-person event if any two of the three cease to devote substantially all of their business time to the fund."},
+          {"doc": "LPA", "section": "Section 10.4 Key Person Event", "text": "Key Person Event if any two of Sarah Chen, David Okafor and Maria Santos cease to devote substantially all of their business time; the Investment Period is then automatically suspended, and the suspension becomes permanent unless LPs holding a majority in interest vote to reinstate it within 180 days."}
+        ],
+        "valuation_reporting": [
+          {"doc": "DDQ", "section": "4. Valuation And Reporting", "text": "Valued quarterly under IPEV guidelines; audited annually by KPMG. Quarterly reports within 45 days of quarter-end; annual audited statements within 90 days of year-end."}
+        ],
+        "expenses_offsets": [
+          {"doc": "DDQ", "section": "5. Fund Expenses And Offsets", "text": "Organisational expenses capped at $2 million. Broken-deal expenses borne by the fund. No transaction fees charged to portfolio companies; 100% of monitoring fees offset against the management fee."},
+          {"doc": "LPA", "section": "Section 4.3 Fee Offset", "text": "The Manager and its affiliates may not charge Transaction Fees to Portfolio Companies. Management Fee reduced by 100% of all Monitoring Fees received by the Manager or its affiliates."}
+        ],
+        "mfn": [
+          {"doc": "DDQ", "section": "6. Side Letters And Mfn", "text": "MFN rights for LPs committing $50 million or more; election due within 90 days of receiving the side-letter compendium."}
+        ],
+        "liquidity_transfers": [
+          {"doc": "DDQ", "section": "7. Liquidity And Transfers", "text": "No redemption rights. Transfers need GP consent, not to be unreasonably withheld. A defaulting LP may forfeit up to 50% of its capital account; its unfunded commitment may be reallocated to non-defaulting LPs."},
+          {"doc": "LPA", "section": "Section 5.4 Defaulting Limited Partners", "text": "An LP that fails to fund a capital call within ten business days of written notice may, at the GP's election, forfeit up to 50% of its capital account; its unfunded Capital Commitment may be reallocated to non-defaulting LPs."},
+          {"doc": "LPA", "section": "Section 12.2 Transfers", "text": "No LP may transfer its Interest without the GP's prior written consent, which may not be unreasonably withheld."}
+        ],
+        "fund_term": [
+          {"doc": "DDQ", "section": "8. Fund Term", "text": "10 years from final closing, with two optional one-year extensions at the GP's discretion with advisory committee consent."},
+          {"doc": "LPA", "section": "Section 2.5 Term", "text": "The Partnership continues until the tenth anniversary of the Final Closing, extendable by the GP for up to two further one-year periods, each requiring Advisory Committee consent."}
+        ]
+      }
+    },
+    "Maple Ridge": {
+      "fund": "Maple Ridge Buyout Fund IV",
+      "terms": {
+        "fund_overview": [
+          {"doc": "DDQ", "section": "1. Fund Overview", "text": "2025-vintage buyout fund. Target size $1.2 billion, hard cap $1.5 billion. Control positions in Canadian and U.S. lower-mid-market industrial and business services companies, $40-120 million of equity, 10-12 platform companies."}
+        ],
+        "management_fee": [
+          {"doc": "DDQ", "section": "2. Fees And Carried Interest", "text": "2.00% per year on committed capital during the six-year investment period; steps down to 1.50% per year on net invested capital after the investment period."},
+          {"doc": "LPA", "section": "Section 4.1 Management Fee", "text": "2.00% of aggregate Capital Commitments during the Investment Period; 1.50% per annum of Net Invested Capital afterwards. Investment Period ends on the sixth anniversary of the Initial Closing."}
+        ],
+        "carried_interest": [
+          {"doc": "DDQ", "section": "2. Fees And Carried Interest", "text": "20% carried interest over a 7% preferred return, with an 80/20 catch-up to the general partner."},
+          {"doc": "LPA", "section": "Section 8.1 Distributions And Carried Interest", "text": "LPs first receive contributed capital plus a 7% preferred return (compounded annually); then 80% to the GP / 20% to LPs until the GP has 20% of cumulative profits; thereafter 80/20 LPs/GP."}
+        ],
+        "gp_commitment": [
+          {"doc": "DDQ", "section": "2. Fees And Carried Interest", "text": "General partner commitment of $36 million, equal to 3% of the target fund size."},
+          {"doc": "LPA", "section": "Section 3.2 General Partner Commitment", "text": "GP Capital Commitment equal to the lesser of (a) 2% of aggregate Capital Commitments and (b) $24,000,000."}
+        ],
+        "key_persons": [
+          {"doc": "DDQ", "section": "3. Key Persons", "text": "Key persons: James Whitfield (Founder and Managing Partner) and Priya Raman (Managing Partner). Key-person event if James Whitfield, or both key persons together, cease to devote substantially all of their business time to the fund."},
+          {"doc": "LPA", "section": "Section 10.4 Key Person Event", "text": "Key Person Event if James Whitfield, or both James Whitfield and Priya Raman, cease to devote substantially all of their business time; the Investment Period is then automatically suspended."}
+        ],
+        "valuation_reporting": [
+          {"doc": "DDQ", "section": "4. Valuation And Reporting", "text": "Valued quarterly at fair value under ASC 820; audited annually by Deloitte. Quarterly reports within 60 days of quarter-end; annual audited statements within 120 days of year-end."}
+        ],
+        "expenses_offsets": [
+          {"doc": "DDQ", "section": "5. Fund Expenses And Offsets", "text": "Organisational expenses capped at $1.5 million. Broken-deal expenses shared pro rata with co-investors. Transaction fees may be charged; 80% of transaction and monitoring fees offset against the management fee."},
+          {"doc": "LPA", "section": "Section 4.3 Fee Offset", "text": "Management Fee reduced by 80% of all Transaction Fees and Monitoring Fees received by the Manager or its affiliates from Portfolio Companies."}
+        ],
+        "mfn": [
+          {"doc": "DDQ", "section": "6. Side Letters And Mfn", "text": "MFN rights for LPs committing $75 million or more; election due within 60 days of receiving the side-letter compendium."}
+        ],
+        "liquidity_transfers": [
+          {"doc": "DDQ", "section": "7. Liquidity And Transfers", "text": "No redemption rights. Transfers need GP consent, which may be withheld in the GP's sole discretion. A defaulting LP may forfeit up to 100% of its capital account."}
+        ],
+        "fund_term": [
+          {"doc": "DDQ", "section": "8. Fund Term", "text": "10 years from final closing, with up to three optional one-year extensions: the first two at the GP's discretion, the third requiring consent of a majority in interest of the LPs."}
+        ]
+      }
+    }
+  }
+}
