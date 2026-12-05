@@ -45,7 +45,13 @@ mcp = MCPServer(
         "Answer only from what the tools return, cite fund, document and "
         "section for every fact, and if nothing relevant comes back, say "
         "'Not in the documents.' If a fund's DDQ and LPA disagree, point it "
-        "out: the LPA is the binding legal document."
+        "out: the LPA is the binding legal document. "
+        "Label every sentence: facts from the documents end with their "
+        "citation [fund | document | section]; conclusions you work out from "
+        "cited facts start with 'Inference:'; anything from outside the "
+        "documents goes in a final section headed 'General knowledge (not "
+        "from the documents)', or is left out. Never mix general knowledge "
+        "into a cited sentence."
     ),
 )
 
@@ -86,6 +92,18 @@ def lookup(manager, topics):
         for t in topics
         for e in info["terms"].get(t, [])
     ]
+
+
+# Appended to every tool result that carries evidence: models follow a rule
+# placed next to the passages more reliably than one read at startup.
+REMINDER = ("\n\n---\nWhen answering: end every fact with its citation; start "
+            "conclusions you work out from cited facts with 'Inference:'; put "
+            "anything not from these passages under 'General knowledge (not from "
+            "the documents)', or leave it out.")
+
+
+def with_reminder(text, has_evidence):
+    return text + REMINDER if has_evidence else text
 
 
 def format_entries(entries):
@@ -145,7 +163,7 @@ def search_documents(question: str) -> str:
     hidden = [m for m in MANAGERS if m not in ALLOWED]
     note = (f"(Not searched, no access for user '{USER}': {', '.join(hidden)}. "
             "If the question is about them, say the user lacks access.)\n\n") if hidden else ""
-    return note + format_entries(entries)
+    return with_reminder(note + format_entries(entries), bool(entries))
 
 
 @mcp.tool(annotations=READ_ONLY, structured_output=False)
@@ -166,7 +184,7 @@ def get_manager_answer(manager: str, question: str) -> str:
         return refusal
     entries = lookup(resolved, match_topics(question))
     audit("get_manager_answer", {"manager": manager, "question": question}, entries)
-    return format_entries(entries)
+    return with_reminder(format_entries(entries), bool(entries))
 
 
 @mcp.tool(annotations=READ_ONLY, structured_output=False)
@@ -193,7 +211,7 @@ def compare_managers(question: str, manager_a: str, manager_b: str) -> str:
     audit("compare_managers",
           {"question": question, "manager_a": manager_a, "manager_b": manager_b},
           all_entries, denied=denied)
-    return "\n\n".join(sides)
+    return with_reminder("\n\n".join(sides), bool(all_entries))
 
 
 if __name__ == "__main__":

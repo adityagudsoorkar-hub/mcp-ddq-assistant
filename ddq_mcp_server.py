@@ -44,7 +44,13 @@ mcp = MCPServer(
         "Answer only from passages the tools return, cite fund, document and "
         "section for every fact, and if the passages do not answer the "
         "question, say 'Not in the documents.' If a fund's DDQ and LPA "
-        "disagree, point it out: the LPA is the binding legal document."
+        "disagree, point it out: the LPA is the binding legal document. "
+        "Label every sentence: facts from the documents end with their "
+        "citation [fund | document | section]; conclusions you work out from "
+        "cited facts start with 'Inference:'; anything from outside the "
+        "documents goes in a final section headed 'General knowledge (not "
+        "from the documents)', or is left out. Never mix general knowledge "
+        "into a cited sentence."
     ),
 )
 
@@ -95,6 +101,18 @@ def scope_note(k, manager=None):
     return note
 
 
+# Appended to every tool result that carries evidence: models follow a rule
+# placed next to the passages more reliably than one read at startup.
+REMINDER = ("\n\n---\nWhen answering: end every fact with its citation; start "
+            "conclusions you work out from cited facts with 'Inference:'; put "
+            "anything not from these passages under 'General knowledge (not from "
+            "the documents)', or leave it out.")
+
+
+def with_reminder(text, has_evidence):
+    return text + REMINDER if has_evidence else text
+
+
 def format_passages(results, k, manager=None):
     """Turn search results into cited text blocks for the model to read."""
     if not results:
@@ -143,7 +161,7 @@ def search_documents(question: str) -> str:
     # Only the managers this user may see are searched at all.
     results = ddq_engine.search(question, top_k=k, managers=ALLOWED)
     audit("search_documents", {"question": question}, results, k, started)
-    return format_passages(results, k)
+    return with_reminder(format_passages(results, k), bool(results))
 
 
 @mcp.tool(annotations=READ_ONLY, structured_output=False)
@@ -167,7 +185,7 @@ def get_manager_answer(manager: str, question: str) -> str:
     results = ddq_engine.search(question, top_k=k, fund=resolved)
     audit("get_manager_answer", {"manager": manager, "question": question},
           results, k, started)
-    return format_passages(results, k, resolved)
+    return with_reminder(format_passages(results, k, resolved), bool(results))
 
 
 @mcp.tool(annotations=READ_ONLY, structured_output=False)
@@ -200,7 +218,7 @@ def compare_managers(question: str, manager_a: str, manager_b: str) -> str:
     audit("compare_managers",
           {"question": question, "manager_a": manager_a, "manager_b": manager_b},
           all_results, f"{k} per manager", started, denied=denied)
-    return "\n\n".join(sides)
+    return with_reminder("\n\n".join(sides), bool(all_results))
 
 
 if __name__ == "__main__":
