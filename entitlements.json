@@ -1,7 +1,16 @@
 {
-  "_note": "Which managers each user may see. Read by both MCP servers via access.py. A user not listed here, or no DDQ_USER at all, gets access to nothing (deny by default). Identity comes from the DDQ_USER setting in Claude Desktop's config: it is asserted, not verified. In production it would come from the firm's identity provider.",
+  "_note": "Which managers each user may see. Read by both MCP servers via access.py. A user not listed here, or no DDQ_USER at all, gets access to nothing (deny by default). Identity comes from the DDQ_USER setting in Claude Desktop's config: it is asserted, not verified. In production it would come from the firm's identity provider. The RFP server checks the same file for 'RFP Library'.",
   "users": {
-    "lead-analyst": ["Cedar Point", "Maple Ridge"],
-    "analyst-cedar": ["Cedar Point"]
+    "lead-analyst": [
+      "Cedar Point",
+      "Maple Ridge",
+      "RFP Library"
+    ],
+    "analyst-cedar": [
+      "Cedar Point"
+    ],
+    "rfp-writer": [
+      "RFP Library"
+    ]
   }
 }

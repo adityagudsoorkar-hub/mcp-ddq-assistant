@@ -1,0 +1,26 @@
+DEMO QUESTIONS - exact rehearsed wording. Copy one line at a time.
+
+Q1  (lead-analyst, new chat)
+What's Cedar Point's management fee after the investment period?
+
+Q2  (same chat)
+Compare Cedar Point and Maple Ridge on GP commitment.
+
+2b  (same chat, if time)
+And what happens if their lead partner leaves?
+
+Q3  (same chat)
+What is Maple Ridge's ESG policy?
+
+Q4  (NEW chat, switch connector to ddq-analyst-cedar)
+What is Maple Ridge's GP commitment?
+
+IF TIME  (analyst-cedar chat)
+What happens after a key person event at Cedar Point?
+
+SPARE  (lead-analyst chat)
+Draft three follow-up questions for Maple Ridge based on what you found.
+
+AUDIT LOG  (Terminal, project folder)
+./show_audit.sh
+tail -n 1 audit_log.jsonl

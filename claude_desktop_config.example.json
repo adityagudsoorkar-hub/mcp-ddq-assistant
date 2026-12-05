@@ -2,13 +2,30 @@
   "mcpServers": {
     "ddq-lead-analyst": {
       "command": "/ABSOLUTE/PATH/TO/REPO/.venv/bin/python",
-      "args": ["/ABSOLUTE/PATH/TO/REPO/ddq_mcp_server.py"],
-      "env": { "DDQ_USER": "lead-analyst" }
+      "args": [
+        "/ABSOLUTE/PATH/TO/REPO/ddq_mcp_server.py"
+      ],
+      "env": {
+        "DDQ_USER": "lead-analyst"
+      }
     },
     "ddq-analyst-cedar": {
       "command": "/ABSOLUTE/PATH/TO/REPO/.venv/bin/python",
-      "args": ["/ABSOLUTE/PATH/TO/REPO/ddq_mcp_server.py"],
-      "env": { "DDQ_USER": "analyst-cedar" }
+      "args": [
+        "/ABSOLUTE/PATH/TO/REPO/ddq_mcp_server.py"
+      ],
+      "env": {
+        "DDQ_USER": "analyst-cedar"
+      }
+    },
+    "rfp-library": {
+      "command": "/ABSOLUTE/PATH/TO/REPO/.venv/bin/python",
+      "args": [
+        "/ABSOLUTE/PATH/TO/REPO/rfp_mcp_server.py"
+      ],
+      "env": {
+        "DDQ_USER": "rfp-writer"
+      }
     }
   }
 }

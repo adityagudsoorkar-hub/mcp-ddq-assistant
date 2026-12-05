@@ -1,0 +1,207 @@
+{
+  "_note": "SAMPLE CONTENT: a fictional OCIO firm, written for this demo. Not any real firm's RFP answers. Each answer is treated as compliance-approved text: it may be selected, never edited.",
+  "firm": "Northbound Capital Partners (fictional)",
+  "library_owner": "RFP and Client Content team",
+  "entries": [
+    {
+      "id": "OCIO-01",
+      "category": "Firm and team",
+      "question": "Provide an overview of your firm and its OCIO business.",
+      "alt_questions": ["Tell us about your organization and outsourced CIO capabilities.", "How long has your firm offered OCIO services?"],
+      "answer": "Northbound Capital Partners is an independent investment firm founded in 2004 and headquartered in Toronto. We have provided outsourced chief investment officer (OCIO) services since 2009 to pension plans, endowments, foundations and insurers. Our OCIO team of 46 professionals is organised into portfolio management, manager research, risk and client service.",
+      "owner": "Head of Client Content",
+      "approved_on": "2026-07-15",
+      "review_by": "2027-07-15"
+    },
+    {
+      "id": "OCIO-02",
+      "category": "Firm and team",
+      "question": "What are your total assets under management for OCIO clients?",
+      "alt_questions": ["State your OCIO AUM and number of clients.", "How large is your discretionary assets base?"],
+      "answer": "As of 30 June 2026, Northbound managed C$38.2 billion in discretionary OCIO assets on behalf of 61 clients.",
+      "owner": "Head of Client Content",
+      "approved_on": "2026-07-15",
+      "review_by": "2026-10-15"
+    },
+    {
+      "id": "OCIO-03",
+      "category": "Firm and team",
+      "question": "Describe the ownership structure of your firm.",
+      "alt_questions": ["Who owns the firm?", "Is the firm employee-owned or part of a larger group?"],
+      "answer": "Northbound is majority owned by its senior employees, who hold 72% of the equity. The remaining 28% is held by a long-term minority partner with no seat on the investment committee and no role in investment decisions.",
+      "owner": "General Counsel",
+      "approved_on": "2026-03-31",
+      "review_by": "2027-03-31"
+    },
+    {
+      "id": "OCIO-04",
+      "category": "Firm and team",
+      "question": "What has been the turnover of senior investment professionals over the last five years?",
+      "alt_questions": ["Have any key investment staff left the firm recently?", "Describe staff departures in the OCIO team."],
+      "answer": "Over the five years to 30 June 2026, three senior investment professionals left the OCIO team, all for reasons unrelated to performance. Each role was filled within four months, and no departure triggered a key person provision in any client agreement.",
+      "owner": "Chief Operating Officer",
+      "approved_on": "2026-07-15",
+      "review_by": "2027-07-15"
+    },
+    {
+      "id": "OCIO-05",
+      "category": "Investment philosophy",
+      "question": "Describe your investment philosophy for OCIO portfolios.",
+      "alt_questions": ["What beliefs guide your portfolio construction?", "Explain your investment approach."],
+      "answer": "We believe that asset allocation set against each client's liabilities and objectives drives most of the outcome, that costs compound and must be justified, and that diversification across return drivers matters more than the number of managers. We use active management only where our research shows a persistent edge net of fees.",
+      "owner": "Chief Investment Officer",
+      "approved_on": "2026-05-01",
+      "review_by": "2027-05-01"
+    },
+    {
+      "id": "OCIO-06",
+      "category": "Investment philosophy",
+      "question": "How do you set and review strategic asset allocation for a client?",
+      "alt_questions": ["What is your process for asset-liability modelling?", "How often do you revisit a client's policy portfolio?"],
+      "answer": "We set each client's strategic asset allocation from an asset-liability study that tests funded status and contribution outcomes across 2,000 economic scenarios. The allocation is approved by the client's investment committee and reviewed annually, or sooner after a material change in liabilities, funded status or risk tolerance.",
+      "owner": "Chief Investment Officer",
+      "approved_on": "2026-05-01",
+      "review_by": "2027-05-01"
+    },
+    {
+      "id": "OCIO-07",
+      "category": "Risk management",
+      "question": "Describe your approach to liquidity management.",
+      "alt_questions": ["How do you manage liquidity risk in client portfolios?", "How do you make sure clients can meet benefit payments and capital calls?"],
+      "answer": "We model each client's cash needs, including benefit payments, capital calls and collateral, over a 24-month horizon and hold enough liquid assets to meet them under a stressed scenario. Private market commitments are paced so that illiquid assets stay within the limit in the client's investment policy statement.",
+      "owner": "Head of Risk",
+      "approved_on": "2026-06-30",
+      "review_by": "2027-06-30"
+    },
+    {
+      "id": "OCIO-08",
+      "category": "Risk management",
+      "question": "How do you monitor and report portfolio risk?",
+      "alt_questions": ["What risk metrics do you track for clients?", "Describe your risk management framework."],
+      "answer": "Our independent risk team measures each portfolio daily for exposure, tracking error, liquidity and stress losses, and reports monthly against the limits in the client's investment policy statement. Any breach is escalated to the Chief Investment Officer the same day and reported to the client within two business days.",
+      "owner": "Head of Risk",
+      "approved_on": "2026-06-30",
+      "review_by": "2027-06-30"
+    },
+    {
+      "id": "OCIO-09",
+      "category": "Manager research",
+      "question": "Describe your process for selecting external investment managers.",
+      "alt_questions": ["How do you research and hire managers?", "What is your manager due diligence process?"],
+      "answer": "Manager selection follows four stages: screening, investment due diligence, operational due diligence and investment committee approval. Operational due diligence is conducted by a separate team that holds a veto. A typical search reviews more than 100 candidates and takes three to six months.",
+      "owner": "Head of Manager Research",
+      "approved_on": "2026-04-15",
+      "review_by": "2027-04-15"
+    },
+    {
+      "id": "OCIO-10",
+      "category": "Manager research",
+      "question": "Under what circumstances do you terminate a manager?",
+      "alt_questions": ["How do you decide to fire an underperforming manager?", "What triggers a manager review or replacement?"],
+      "answer": "We place a manager on watch after a change in key personnel, ownership or process, a breach of guidelines, or performance outside the expected range for its style. A manager on watch is reviewed by the investment committee within 90 days and is either reinstated or replaced.",
+      "owner": "Head of Manager Research",
+      "approved_on": "2026-04-15",
+      "review_by": "2027-04-15"
+    },
+    {
+      "id": "OCIO-11",
+      "category": "ESG",
+      "question": "Describe how you integrate ESG factors into your investment process.",
+      "alt_questions": ["What is your approach to responsible investment?", "How are environmental, social and governance risks considered?"],
+      "answer": "We assess how each manager identifies and manages financially material ESG risks as part of investment due diligence, and record the assessment in our manager rating. We are a signatory to the UN-supported Principles for Responsible Investment. Client-specific exclusions can be implemented through separate accounts.",
+      "owner": "Head of Responsible Investment",
+      "approved_on": "2026-02-28",
+      "review_by": "2027-02-28"
+    },
+    {
+      "id": "OCIO-12",
+      "category": "ESG",
+      "question": "Do you exercise proxy voting on behalf of clients?",
+      "alt_questions": ["How are proxies voted?", "Describe your stewardship and engagement activity."],
+      "answer": "Proxy voting is delegated to the underlying managers, whose voting policies we review during due diligence. We collect and report each manager's voting record to clients annually.",
+      "owner": "Head of Responsible Investment",
+      "approved_on": "2026-02-28",
+      "review_by": "2027-02-28"
+    },
+    {
+      "id": "OCIO-13",
+      "category": "Fees",
+      "question": "Describe your fee structure for OCIO services.",
+      "alt_questions": ["How are you compensated?", "What are your fees, and are they negotiable?"],
+      "answer": "Our OCIO fee is an annual asset-based fee on a tiered schedule, quoted for each client based on mandate size and scope. Underlying manager fees are charged separately at cost and disclosed in full in quarterly reporting. We do not receive any compensation from the managers we recommend or hire.",
+      "owner": "Head of Client Content",
+      "approved_on": "2026-07-15",
+      "review_by": "2027-07-15"
+    },
+    {
+      "id": "OCIO-14",
+      "category": "Fees",
+      "question": "Do you charge performance fees?",
+      "alt_questions": ["Is any part of your fee linked to performance?", "Do you offer an incentive fee option?"],
+      "answer": "Our standard OCIO fee is not linked to performance. A performance-based fee can be offered where a client requests it, subject to a separate agreement reviewed by our General Counsel.",
+      "owner": "General Counsel",
+      "approved_on": "2026-07-15",
+      "review_by": "2027-07-15"
+    },
+    {
+      "id": "OCIO-15",
+      "category": "Reporting",
+      "question": "Describe the reporting clients receive.",
+      "alt_questions": ["What reports do you provide and how often?", "How do you report performance to the investment committee?"],
+      "answer": "Clients receive a monthly performance and risk summary, a full quarterly report covering performance against benchmarks, attribution, fees and compliance with the investment policy statement, and an annual review with the investment committee. Reports are available through our secure client portal.",
+      "owner": "Head of Client Service",
+      "approved_on": "2026-05-31",
+      "review_by": "2027-05-31"
+    },
+    {
+      "id": "OCIO-16",
+      "category": "Reporting",
+      "question": "What performance standards do you comply with?",
+      "alt_questions": ["Are you GIPS compliant?", "How is your track record calculated and verified?"],
+      "answer": "Northbound claims compliance with the Global Investment Performance Standards (GIPS). Our firm has been independently verified for the periods from 1 January 2010 to 31 December 2025.",
+      "owner": "Head of Performance",
+      "approved_on": "2026-03-31",
+      "review_by": "2027-03-31"
+    },
+    {
+      "id": "OCIO-17",
+      "category": "Contract",
+      "question": "What fiduciary responsibility do you accept under an OCIO agreement?",
+      "alt_questions": ["Do you act as a fiduciary?", "What is the scope of your discretion and accountability?"],
+      "answer": "Under our OCIO agreement, Northbound accepts discretionary authority and acts as a fiduciary for the investment of the assets in scope, within the client's investment policy statement. The client retains responsibility for setting objectives and approving the policy statement.",
+      "owner": "General Counsel",
+      "approved_on": "2026-03-31",
+      "review_by": "2027-03-31"
+    },
+    {
+      "id": "OCIO-18",
+      "category": "Contract",
+      "question": "What are the termination provisions in your OCIO agreement?",
+      "alt_questions": ["How can the client end the contract?", "What notice period applies if we terminate?"],
+      "answer": "Either party may terminate the OCIO agreement on 90 days' written notice without penalty. On termination, we provide transition support, including a full holdings and liquidity report, for up to 120 days.",
+      "owner": "General Counsel",
+      "approved_on": "2026-03-31",
+      "review_by": "2027-03-31"
+    },
+    {
+      "id": "OCIO-19",
+      "category": "Operations",
+      "question": "Describe your cybersecurity and information security program.",
+      "alt_questions": ["How do you protect client data?", "What controls do you have against cyber attacks?"],
+      "answer": "Our information security program is aligned with the NIST Cybersecurity Framework and overseen by our Chief Information Security Officer. Controls include multi-factor authentication, encryption of client data at rest and in transit, annual third-party penetration testing and quarterly staff training. Our controls are reported annually in a SOC 2 Type II report.",
+      "owner": "Chief Information Security Officer",
+      "approved_on": "2026-06-30",
+      "review_by": "2027-06-30"
+    },
+    {
+      "id": "OCIO-20",
+      "category": "Operations",
+      "question": "Describe your business continuity and disaster recovery plans.",
+      "alt_questions": ["What happens if your office or systems are unavailable?", "How often is your BCP tested?"],
+      "answer": "Our business continuity plan allows all critical functions, including trading and client reporting, to operate remotely within four hours. The plan is tested twice a year, and results are reviewed by the Chief Operating Officer.",
+      "owner": "Chief Operating Officer",
+      "approved_on": "2026-06-30",
+      "review_by": "2027-06-30"
+    }
+  ]
+}

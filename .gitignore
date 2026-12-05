@@ -1,15 +1,22 @@
 # Secrets and local environment
 .env
+.env.*
+!.env.example
 .venv/
 __pycache__/
 .DS_Store
 
 # Generated at run time
-embeddings_cache.json
+*embeddings_cache.json
 audit_log*.jsonl
 
 # Personal working files, not part of the shared build
 archive/
 deck/
 Demo_Runbook.docx
+Demo_Cue_Card.docx
+QA_Prep_Sheet.docx
+Speaker_Notes.docx
+Technical_Study_Guide.docx
+Presenter_Cue_Notes.docx
 *.bak-*
