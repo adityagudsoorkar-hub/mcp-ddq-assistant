@@ -1,22 +1,27 @@
 # Test report
 
 What has been tested, how, the results, and what is **not** tested yet.
-Last full run: **4 Dec 2026**, macOS, Ollama 0.40.7, `nomic-embed-text`.
+Last full run of the automated tests: **5 Dec 2026**, macOS, Ollama 0.40.7, `nomic-embed-text`, corpus `9721b278e79a`.
+The Dec 3 test-run workbook is kept as historical evidence. Times in this report are server-side timings unless stated otherwise.
 
 ## Summary
 
-| Layer | What it proves | How | Result (4 Dec) |
+| Layer | What it proves | How | Result (5 Dec) |
 |---|---|---|---|
 | 1. Retrieval and access (DDQ) | The engine finds the right section; access is deny-by-default and nothing leaks across funds | `eval_retrieval.py` | **18/18 pass**, 1 tracked known gap |
 | 2. RFP library | New wordings find the right approved answer; text comes back verbatim; overdue flag; access | `eval_rfp.py` | **24/24 pass** |
 | 3. RFP design choice | Which text to embed for matching | `rfp_match_test.py` | Questions + answer: 12/12 (vs 10/12 for the whole block) |
 | 4. MCP protocol, all 3 servers | Each server starts over stdio as Claude Desktop starts it, lists its tools, answers `tools/call`, refuses correctly, and writes one audit line per call | `test_protocol.py` | **38/38 pass**, 1 known gap: Plan B on the follow-up question |
 | 5. Follow-up robustness | The demo follow-up still works however the model rewords it | 7 rewordings against the engine | **6/7** bring back LPA §10.4 in the top 3 |
-| 6. End to end in Claude Desktop | The model picks the right tool, cites, flags the conflict, says "Not in the documents.", and relays "Access denied" | Manual, in Claude Desktop | **First full pass done, 4 Dec:** Q1, Q2, 2b, Q3, Q4 and the audit-log check all pass with the current code. Second pass still to run |
+| 6. End to end in Claude Desktop | The model picks the right tool, cites, flags the conflict, says "Not in the documents.", and relays "Access denied" | Manual, in Claude Desktop | **Two passes done.** 4 Dec: Q1, Q2, 2b, Q3, Q4 and the audit-log check all pass. 5 Dec, after the answer-labelling change (commit 11592ad), from a fresh log: Q1 to Q4 all pass, 4 audit rows. Model wording varies run to run |
 
 **Verdict.** The server, the tools, retrieval, access control and the audit log are tested at the unit and
 protocol levels and pass. The weakest layer is the last one: model behaviour in the real client is
-checked by hand only. One full pass of the checklist below passed on 4 Dec; run a second pass on another day, because the model varies.
+checked by hand only. Full passes of the checklist below passed on 4 Dec and 5 Dec. Run one more from a cold start before the interview, because the model varies.
+
+Totals, kept separate because they test different things: **retrieval and access 18** (`eval_retrieval.py`),
+**RFP 24** (`eval_rfp.py`), **protocol 38** (`test_protocol.py`: 17 main server + 16 Plan B + 5 RFP),
+plus the manual end-to-end passes, which are reviewed by hand and not counted.
 
 ## 1. Retrieval and access eval: `eval_retrieval.py` (18/18)
 
@@ -61,8 +66,8 @@ messages. It runs the servers from a temporary copy of the project, deleted afte
 
 | Server | Checks | Result |
 |---|---|---|
-| `ddq_mcp_server.py` | Connects (protocol 2025-11-25); instructions name the user; 3 tools, all read-only, each with a description and schema; demo Q1 (Cedar Point fee, 1.00%; 40 ms round trip); demo Q2 returns both $36M and $24M; demo Q3 (ESG) returns no ESG passage; unknown manager refused by name; the follow-up call resolves "maple ridge buyout fund iv" and returns Key Person; exactly one audit line per call. As analyst-cedar: Maple Ridge refused with no figures; compare answers Cedar Point and refuses Maple Ridge; open search leaks no Maple Ridge text; refusal logged. With no user: every tool refuses. | **13/13** |
-| `ddq_mcp_server_planb.py` | The same 13 checks | **12/12 + 1 known gap.** The follow-up question finds no Key Person passage, because keyword lookup has no match for "lead partner" |
+| `ddq_mcp_server.py` (17 incl. the no-user check) | Connects (protocol 2025-11-25); instructions name the user; 3 tools, all read-only, each with a description and schema; demo Q1 (Cedar Point fee, 1.00%; 26–40 ms server round trip); demo Q2 returns both $36M and $24M; demo Q3 (ESG) returns no ESG passage; unknown manager refused by name; the follow-up call resolves "maple ridge buyout fund iv" and returns Key Person; exactly one audit line per call. As analyst-cedar: Maple Ridge refused with no figures; compare answers Cedar Point and refuses Maple Ridge; open search leaks no Maple Ridge text; refusal logged. With no user: every tool refuses. | **17/17** |
+| `ddq_mcp_server_planb.py` | The same 17 checks | **16/16 + 1 known gap.** The follow-up question finds no Key Person passage, because keyword lookup has no match for "lead partner" |
 | `rfp_mcp_server.py` | 2 tools; right answer ranked first; lower-case ID accepted; OCIO-02 flagged overdue; audit lines carry answer hashes and the library version; analyst-cedar refused | **5/5** |
 
 **Consequence for the demo:** if you have switched to Plan B, **skip follow-up 2b.**

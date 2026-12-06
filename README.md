@@ -24,8 +24,12 @@ Claude Desktop ──stdio (JSON-RPC)──> ddq_mcp_server.py ──> ddq_engin
 - **The tools retrieve; the model decides.** The server never calls an LLM. It
   returns cited passages; Claude decides what they mean, and says "Not in the
   documents." when they don't answer.
-- **Everything runs locally.** Embeddings are computed on your machine by Ollama.
-  Only the passages a tool returns are sent to the model, and each one is logged.
+- **Search and logging run locally; the model does not.** Documents, embeddings,
+  the index and the audit log stay on your machine (Ollama computes the embeddings).
+  The host (Claude Desktop) sends the conversation, including each question and the
+  passages a tool returns, to the cloud model. The server log records the configured
+  user, tool arguments, returned section IDs, scores and corpus version; it cannot see
+  the full host payload or the final answer.
 - **Read-only.** All three tools are marked read-only, non-destructive and
   idempotent in their MCP annotations.
 
