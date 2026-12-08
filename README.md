@@ -4,6 +4,13 @@ A small [Model Context Protocol](https://modelcontextprotocol.io) server that le
 Claude answer LP due-diligence questions over fund documents, with a citation for
 every fact, per-user access control and an audit log of every call.
 
+**Why it matters.** Before an institutional investor commits to a private fund, analysts
+check the manager's due-diligence questionnaire (DDQ, the manager's own answers) against
+the limited partnership agreement (LPA, the binding legal terms). Doing that by hand means
+searching long documents for each answer, and a mismatch between the two is easy to miss.
+This server lets an AI assistant find the relevant passages, cite them, and flag conflicts,
+while a person still checks every answer.
+
 **All fund data here is fictional**: two made-up managers, Cedar Point Growth
 Equity Fund III and Maple Ridge Buyout Fund IV, each with a DDQ (the manager's
 questionnaire answers) and an LPA (the binding legal agreement).
@@ -47,6 +54,8 @@ tell "not in the documents" apart from "not retrieved".
 
 ## Setup (macOS)
 
+Requires Python 3.12 or later (tested on 3.12, 3.14 and 3.15) and Ollama.
+
 1. **Install Ollama** from [ollama.com](https://ollama.com), then:
    ```bash
    ollama serve                    # leave this running in its own terminal
@@ -68,7 +77,8 @@ tell "not in the documents" apart from "not retrieved".
 
 ## Use it in Claude Desktop
 
-1. Copy the two entries from `claude_desktop_config.example.json` into Claude
+1. Copy the entries you need from `claude_desktop_config.example.json` (three:
+   `ddq-lead-analyst`, `ddq-analyst-cedar` and `rfp-library`) into Claude
    Desktop's config file
    (`~/Library/Application Support/Claude/claude_desktop_config.json`),
    replacing `/ABSOLUTE/PATH/TO/REPO` with the full path to this folder.
@@ -185,3 +195,7 @@ answer; linking answers to evidence would be a client-side log.
   semantic) search is the likely fix.
 - **Identity is not verified** (see Access control).
 - Tested on macOS only.
+
+## Licence
+
+[MIT](LICENSE). All fund documents, managers, figures and RFP answers are fictional.

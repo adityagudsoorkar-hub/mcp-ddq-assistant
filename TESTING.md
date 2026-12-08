@@ -2,7 +2,7 @@
 
 What has been tested, how, the results, and what is **not** tested yet.
 Last full run of the automated tests: **5 Dec 2026**, macOS, Ollama 0.40.7, `nomic-embed-text`, corpus `9721b278e79a`.
-The Dec 3 test-run workbook is kept as historical evidence. Times in this report are server-side timings unless stated otherwise.
+Times in this report are server-side timings unless stated otherwise.
 
 ## Summary
 
@@ -17,7 +17,7 @@ The Dec 3 test-run workbook is kept as historical evidence. Times in this report
 
 **Verdict.** The server, the tools, retrieval, access control and the audit log are tested at the unit and
 protocol levels and pass. The weakest layer is the last one: model behaviour in the real client is
-checked by hand only. Full passes of the checklist below passed on 4 Dec and 5 Dec. Run one more from a cold start before the interview, because the model varies.
+checked by hand only. Full passes of the checklist below passed on 4 Dec and 5 Dec. Run it again from a cold start before any live demo, because the model varies.
 
 Totals, kept separate because they test different things: **retrieval and access 18** (`eval_retrieval.py`),
 **RFP 24** (`eval_rfp.py`), **protocol 38** (`test_protocol.py`: 17 main server + 16 Plan B + 5 RFP),
@@ -94,7 +94,7 @@ So the terse failure case is possible: rehearse 2b and check the tool-call argum
 
 ## 6. End to end in Claude Desktop
 
-Evidence from the audit logs (`audit_log.rehearsal.jsonl` and `audit_log.jsonl`):
+Evidence from local audit logs (git-ignored, so not in this repository):
 
 - **2–3 Dec:** 14 real tool calls from Claude Desktop, covering demo Q1 (fee), Q2 (GP commitment) and Q3 (ESG), plus Maple Ridge key person.
   All were logged with `user: null`, so they ran **before** access control was added.
@@ -108,15 +108,15 @@ Evidence from the audit logs (`audit_log.rehearsal.jsonl` and `audit_log.jsonl`)
   - **2b pass:** because Q2 compared both funds, the model read "their" as both. It called `compare_managers` for **both managers** with a fully rewritten key-person question, then made a **second call by itself** (`get_manager_answer`, Maple Ridge) to check remedies before saying they're not in the documents. It cited LPA §10.4 for both.
   - **Q3 pass:** "This isn't in Maple Ridge's documents"; nothing invented. Top scores were flat (0.583, 0.582, 0.571): LPA §8.1 Distributions, LPA §10.4 and DDQ §7, exactly the sections Claude named.
   - **Q4 pass** (analyst-cedar, fresh chat): no access, no figures. Log: `"denied": ["Maple Ridge"]`, nothing returned, `latency_ms: 0`, so the server refused before any search.
-  - **Audit-log check pass:** one line per call, the right user on each, and every call since the restart on corpus version `9721b278e79a`. Move the log aside before the real demo: today's file also holds an RFP test line and two stale-server lines with no user.
+  - **Audit-log check pass:** one line per call, the right user on each, and every call since the restart on corpus version `9721b278e79a`. Move the log aside before a live demo: today's file also holds an RFP test line and two stale-server lines with no user.
 
 What only this layer can show is model behaviour: citing correctly, flagging the DDQ–LPA conflict, saying
 "Not in the documents.", relaying "Access denied" without guessing, resolving "their", and reproducing RFP answers word for word.
 None of that is automated.
 
-### Checklist to run in Claude Desktop before Thursday
+### Checklist to run in Claude Desktop before a live demo
 
-Use the Demo_Runbook setup (move the audit log aside first), then record pass or fail:
+Move `audit_log.jsonl` aside first, so the log holds only this run, then record pass or fail:
 
 | # | Ask | Pass if |
 |---|---|---|
@@ -138,7 +138,7 @@ Run it twice. The model is not deterministic, so one pass is not proof.
 |---|---|---|
 | Model behaviour, automated | Answer quality could drift with a model update and no test would catch it | Production: an answer-level eval through the API, with an LLM grader for citations, "Not in the documents." and conflict flagging. Today: the manual checklist above |
 | Prompt injection (instructions hidden in a document) | A poisoned document could steer the model | Read-only tools limit the damage; production adds content scanning and an approval step before any write tool |
-| Ollama down mid-demo | Tool calls fail | Manual recovery in the runbook (restart Ollama, or switch to Plan B) |
+| Ollama down mid-demo | Tool calls fail | Manual recovery: restart Ollama, or switch to the Plan B server |
 | Scale and concurrency | Not relevant for one local user | Production: stateless servers behind a gateway, plus load tests |
 | Eval size | 12 DDQ and 12 RFP questions show regressions, not accuracy | Grow from real analyst questions, as the audit log collects them |
 | Identity | `DDQ_USER` is a config setting, not verified | Production: SSO/OAuth at a gateway (access control already in place) |

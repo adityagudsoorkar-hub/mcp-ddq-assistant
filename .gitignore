@@ -19,4 +19,11 @@ QA_Prep_Sheet.docx
 Speaker_Notes.docx
 Technical_Study_Guide.docx
 Presenter_Cue_Notes.docx
+Slide_Anchors.docx
 *.bak-*
+
+# Private documents and local tool settings: never part of the shared build
+*.docx
+*.pdf
+*.key
+.claude/
